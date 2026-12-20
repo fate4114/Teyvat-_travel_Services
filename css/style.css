@@ -692,3 +692,7 @@ textarea {
     letter-spacing: 0.12em;
     text-transform: uppercase;
 }
+
+#inqError { color: #ffb7a8 !important; margin-bottom: 1rem; }
+#inquiryReceiptContainer { overflow-wrap: anywhere; }
+#inquiryForm button:disabled { cursor: wait; opacity: .6; }

@@ -61,6 +61,7 @@ function db(): PDO
     return $pdo;
 }
 
+// Bind parameters to prevent SQL injection
 function q(string $sql, array $params = []): PDOStatement
 {
     $stmt = db()->prepare($sql);
@@ -137,6 +138,7 @@ function csrf_field(): string
     return '<input type="hidden" name="csrf" value="' . e(csrf_token()) . '">';
 }
 
+// Verify the form token against the session
 function require_post_csrf(): void
 {
     if ($_SERVER['REQUEST_METHOD'] !== 'POST') {

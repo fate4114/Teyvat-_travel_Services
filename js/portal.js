@@ -5,6 +5,7 @@
         document.querySelectorAll('.countdown[data-deadline]').forEach(function (el) {
             var target = new Date(el.getAttribute('data-deadline')).getTime();
             var out = el.querySelector('.cd-text') || el;
+            // Calculate remaining time from the deadline
             var diff = target - Date.now();
             if (isNaN(target)) return;
             if (diff <= 0) {
@@ -60,6 +61,7 @@
     };
     var round2 = function (n) { return Math.round(n * 100) / 100; };
 
+    // Preserve existing entries when adding passengers
     function syncPassengerRows(pax) {
         var current = rows.querySelectorAll('.passenger-row');
         for (var i = current.length; i < pax; i++) {
@@ -82,6 +84,7 @@
         tr.appendChild(td);
     }
 
+    // Preview fare, discounts and add-ons
     function update() {
         var pax = parseInt(paxInput.value, 10);
         if (isNaN(pax) || pax < 1) pax = 1;

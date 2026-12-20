@@ -20,6 +20,7 @@ $active = $active ?? '';
                 <li><a class="<?= $active === 'dash' ? 'current' : '' ?>" href="<?= e(url('admin/index.php')) ?>">Dashboard</a></li>
                 <li><a class="<?= $active === 'packages' ? 'current' : '' ?>" href="<?= e(url('admin/packages.php')) ?>">Packages &amp; Slots</a></li>
                 <li><a class="<?= $active === 'passengers' ? 'current' : '' ?>" href="<?= e(url('admin/passengers.php')) ?>">Passengers</a></li>
+                <li><a class="<?= $active === 'inquiries' ? 'current' : '' ?>" href="<?= e(url('admin/inquiries.php')) ?>">Inquiries</a></li>
                 <li><a href="<?= e(url('catalog.php')) ?>">Customer view</a></li>
             <?php else: ?>
                 <li><a href="<?= e(url('index.html')) ?>">Home</a></li>

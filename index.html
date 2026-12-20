@@ -133,22 +133,22 @@
                 </p>
             </div>
             <h3>General Client Inquiry</h3>
-            <form id="inquiryForm" class="booking-form" novalidate>
+            <form id="inquiryForm" class="booking-form" action="inquiry.php" method="post" novalidate>
                 <div class="form-group">
                     <label for="inqName">Full Name:</label>
-                    <input type="text" id="inqName" name="inqName" placeholder="e.g., Aether Traveler">
+                    <input type="text" id="inqName" maxlength="100" required name="inqName" placeholder="e.g., Aether Traveler">
                     <span class="error-msg" id="errInqName">Please enter your full name.</span>
                 </div>
 
                 <div class="form-group">
                     <label for="inqEmail">Email Address:</label>
-                    <input type="email" id="inqEmail" name="inqEmail" placeholder="example@email.com">
+                    <input type="email" id="inqEmail" maxlength="150" required name="inqEmail" placeholder="example@email.com">
                     <span class="error-msg" id="errInqEmail">Please enter a valid email address.</span>
                 </div>
 
                 <div class="form-group">
                     <label for="inqPhone">Contact Number:</label>
-                    <input type="tel" id="inqPhone" name="inqPhone" placeholder="+63 912 345 6789">
+                    <input type="tel" id="inqPhone" maxlength="20" required name="inqPhone" placeholder="+63 912 345 6789">
                     <span class="error-msg" id="errInqPhone">Please enter a valid contact number.</span>
                 </div>
 
@@ -168,15 +168,17 @@
 
                 <div class="form-group">
                     <label for="inqMessage">Inquiry Message / Custom Request:</label>
-                    <textarea id="inqMessage" name="inqMessage" rows="4" style="padding: 0.8rem; border: 1px solid #ccc; border-radius: 4px; font-family: inherit; font-size: 1rem;" placeholder="Ask about custom itineraries, group rates, or seasonal expeditions..."></textarea>
+                    <textarea id="inqMessage" maxlength="2000" required name="inqMessage" rows="4" style="padding: 0.8rem; border: 1px solid #ccc; border-radius: 4px; font-family: inherit; font-size: 1rem;" placeholder="Ask about custom itineraries, group rates, or seasonal expeditions..."></textarea>
                     <span class="error-msg" id="errInqMessage">Please enter your inquiry message (at least 10 characters).</span>
                 </div>
 
-                <button type="submit" class="btn btn-submit">Send Client Inquiry</button>
+                <p role="alert" id="inqError" hidden></p>
+                <noscript>Enable JavaScript to send an inquiry.</noscript>
+                <button type="submit" class="btn btn-submit" disabled>Send Client Inquiry</button>
             </form>
-            <div id="inquiryReceiptContainer" style="display: none; margin-top: 2rem; padding: 1.5rem; background-color: #eef6fc; border: 2px dashed #3498db; border-radius: 8px;">
+            <div id="inquiryReceiptContainer" role="status" style="display: none; margin-top: 2rem; padding: 1.5rem; background-color: #eef6fc; border: 2px dashed #3498db; border-radius: 8px;">
                 <div style="background-color: #d1ecf1; color: #0c5460; padding: 0.8rem; border-radius: 5px; margin-bottom: 1rem; border: 1px solid #bee5eb; font-weight: bold; text-align: center;">
-                    ✔ Inquiry Logged! Our travel specialists will respond to your email shortly.
+                    Inquiry #<span id="irId"></span> saved for Director review.
                 </div>
                 <h3 style="color: #2980b9; margin-bottom: 1rem;">Client Inquiry Summary</h3>
                 <p><strong>Client Name:</strong> <span id="irName"></span></p>
@@ -194,6 +196,6 @@
     </footer>
 
    
-    <script src="js/script.js"></script>
+    <script src="js/script.js?v=inquiries1"></script>
 </body>
 </html>
