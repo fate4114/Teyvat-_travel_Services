@@ -13,6 +13,12 @@ if (!$dep || !(int)$dep['is_active'] || $dep['status'] !== 'open' || $dep['depar
 }
 
 $addons = q('SELECT addon_id, name, description, price, is_per_pax FROM addons WHERE is_active = 1 ORDER BY addon_id')->fetchAll();
+$quoteTime = new DateTimeImmutable('now');
+[$plans, $terms] = payment_options($dep['departure_date'], $quoteTime);
+if (!$plans) {
+    flash('error', 'The payment window has closed. Please choose a later departure.');
+    redirect('catalog.php');
+}
 $addonById = array_column($addons, null, 'addon_id');
 
 $errors = [];
@@ -37,11 +43,11 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     if ($pax < 1 || $pax > MAX_PAX) {
         $errors[] = 'Number of travelers must be between 1 and ' . MAX_PAX . '.';
     }
-    if (!array_key_exists($plan, PAYMENT_PLANS)) {
-        $errors[] = 'Choose a payment option.';
+    if (!isset($plans[$plan])) {
+        $errors[] = 'This payment option no longer fits the departure date. Review the available options.';
     }
-    if ($plan === 'installment' && ($months < 3 || $months > 6)) {
-        $errors[] = 'Installment plans run for 3 to 6 months.';
+    if ($plan === 'installment' && !in_array($months, $terms, true)) {
+        $errors[] = 'Choose a term that ends before departure.';
     }
     $chosenAddons = [];
     foreach ($chosen as $aid) {
@@ -69,14 +75,19 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             // Save booking and passenger records together
             $pdo->beginTransaction();
             // Lock departure before rechecking available seats
-            $locked = q("SELECT d.departure_id, d.total_slots, d.status FROM departures d WHERE d.departure_id = ? FOR UPDATE", [$depId])->fetch();
+            $locked = q("SELECT d.departure_id, d.total_slots, d.status, d.departure_date FROM departures d WHERE d.departure_id = ? FOR UPDATE", [$depId])->fetch();
+            if (!$locked || $locked['departure_date'] !== $dep['departure_date']) {
+                $pdo->rollBack();
+                flash('error', 'This departure changed. Check the available dates before booking.');
+                redirect('catalog.php');
+            }
             $booked = (int)q("SELECT COALESCE(SUM(pax),0) FROM bookings WHERE departure_id = ? AND booking_status <> 'cancelled'", [$depId])->fetchColumn();
             $left = (int)$locked['total_slots'] - $booked;
             if ($locked['status'] !== 'open' || $left < $pax) {
                 $pdo->rollBack();
                 $errors[] = $left > 0 ? "Only $left slot(s) are left on this departure." : 'This departure just sold out.';
             } else {
-                $quote = build_quote($dep, $dep, $pax, $chosenAddons, $plan, $months);
+                $quote = build_quote($dep, $dep, $pax, $chosenAddons, $plan, $months, $quoteTime);
                 q('INSERT INTO bookings (user_id, departure_id, pax, payment_plan, installment_months, subtotal, discount_amount,
                                          total_amount, amount_due_now, payment_deadline, customer_notes)
                    VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)', [
@@ -144,20 +155,28 @@ $paxCount = max(1, min(MAX_PAX, (int)$form['pax']));
                 </label>
                 <label for="payment_plan">Payment option
                     <select id="payment_plan" name="payment_plan">
-                        <?php foreach (PAYMENT_PLANS as $k => $label): ?>
+                        <?php foreach ($plans as $k => $label): ?>
                             <option value="<?= e($k) ?>" <?= $form['payment_plan'] === $k ? 'selected' : '' ?>><?= e($label) ?></option>
                         <?php endforeach; ?>
                     </select>
                 </label>
                 <label for="installment_months" id="monthsWrap">Installment months
                     <select id="installment_months" name="installment_months">
-                        <?php for ($m = 3; $m <= 6; $m++): ?>
+                        <?php foreach ($terms as $m): ?>
                             <option value="<?= $m ?>" <?= (int)$form['installment_months'] === $m ? 'selected' : '' ?>><?= $m ?> months</option>
-                        <?php endfor; ?>
+                        <?php endforeach; ?>
                     </select>
                 </label>
             </div>
 
+            <p class="muted small">
+                <?php if (count($plans) === 1): ?>
+                    Only full payment fits this departure date.
+                <?php else: ?>
+                    Payment options depend on the departure date.
+                    <?php if ($terms): ?>All installments must finish before departure.<?php endif; ?>
+                <?php endif; ?>
+            </p>
             <h2>2. Add-ons (optional)</h2>
             <div class="addon-list">
                 <?php foreach ($addons as $a): ?>
@@ -189,7 +208,8 @@ $paxCount = max(1, min(MAX_PAX, (int)$form['pax']));
             <h2>Invoice preview</h2>
             <table class="invoice-table" id="previewTable"><tbody></tbody></table>
             <p class="summary-line">Total: <strong id="pvTotal">—</strong></p>
-            <p class="summary-line">Due within 72 hours: <strong id="pvDue">—</strong></p>
+            <p class="summary-line">First payment: <strong id="pvDue">—</strong></p>
+            <p class="muted small">Due within 72 hours or by the end of the day before departure, whichever comes first.</p>
             <p class="muted small" id="pvNote"></p>
             <p class="muted small">Final amounts are calculated by our server when you submit.</p>
             <button type="submit" class="btn btn-block">Submit booking</button>

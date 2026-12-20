@@ -117,7 +117,9 @@ Use the Customer login page for customer accounts and the Director login page fo
 - Groups of five or more travelers receive a 10% discount on the package fare.
 - Add-ons are charged per traveler or per booking, depending on the add-on.
 - Customers can choose full payment, a 20% down payment with the balance due 30 days before departure, or three to six monthly installments.
-- The first payment is due within 72 hours of booking or by the day before departure, whichever comes first.
+- New bookings require the first payment within 72 hours or by 23:59:59 on the day before departure, whichever comes first (Asia/Manila). Reminders subtract payments already recorded.
+- The 20% option requires the balance date to fall after the first payment date. Only installment terms ending before departure appear at checkout. Short-notice trips may require full payment.
+- Deleting a passenger record leaves the reserved seat count and invoice total unchanged.
 - Departure availability is calculated from booked slots, excluding cancelled bookings.
 - Customers can edit passenger records until three days before departure.
 - Packages or departures with existing bookings must be retained to preserve booking and invoice records. They can be deactivated or closed instead.

@@ -46,7 +46,7 @@ require __DIR__ . '/includes/header.php';
     <div class="booking-cards">
     <?php foreach ($bookings as $b):
         $isLive = in_array($b['booking_status'], ['pending', 'confirmed'], true);
-        $owes = (float)$b['amount_paid'] + 0.001 < (float)$b['amount_due_now']; ?>
+        $owes = first_payment_remaining($b) > 0; ?>
         <article class="booking-card">
             <header>
                 <span class="invoice-no"><?= e($b['invoice_no']) ?></span>
@@ -59,9 +59,9 @@ require __DIR__ . '/includes/header.php';
             <?php if ($isLive): ?>
                 <p class="countdown" data-deadline="<?= e(date('c', strtotime($b['departure_date'] . ' 00:00:00'))) ?>">
                     Departs in <span class="cd-text"><?= max(0, (int)ceil((strtotime($b['departure_date']) - time()) / 86400)) ?> days</span></p>
-                <?php if ($b['booking_status'] === 'pending' && $owes): ?>
+                <?php if ($owes): ?>
                     <p class="countdown warn" data-deadline="<?= e(date('c', strtotime($b['payment_deadline']))) ?>">
-                        Pay <?= peso($b['amount_due_now']) ?> by <?= e(fmt_date($b['payment_deadline'], 'd M Y, g:i A')) ?>:
+                        Pay <?= peso(first_payment_remaining($b)) ?> by <?= e(fmt_date($b['payment_deadline'], 'd M Y, g:i A')) ?>:
                         <span class="cd-text">see invoice</span></p>
                 <?php endif; ?>
             <?php endif; ?>
