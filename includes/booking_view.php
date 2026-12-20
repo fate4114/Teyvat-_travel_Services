@@ -1,4 +1,5 @@
 <?php
+// Customer pages must supply the owner ID
 function load_booking(int $id, ?int $ownerId = null): ?array
 {
     $sql = "SELECT b.*, d.departure_date, d.return_date, d.package_id, p.title, p.nation,

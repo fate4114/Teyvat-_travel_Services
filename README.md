@@ -140,3 +140,14 @@ Do not expose this local demo publicly with the sample accounts or default datab
 - `dev` is used to integrate and test features.
 - Feature branches are merged into `dev` through pull requests. After integration and testing, `dev` is merged into `main` for submission.
 
+## General client inquiries
+
+For an existing Tranche 4 installation, run only the additive migration from Laragon Terminal in the project root. Back up your local database first.
+
+```bat
+mysql -u root teyvat_travel < database\inquiries.sql
+```
+
+Fresh installations already include this table in the schema. Running the full schema again deletes existing data.
+
+With JavaScript enabled, visitors can submit the homepage form without registering. A numbered receipt appears after the server confirms storage. Directors can open Inquiries to search, resolve or reopen a message. Staff contact travelers separately. This feature sends no automatic email. Do not use real personal data in class demonstrations.

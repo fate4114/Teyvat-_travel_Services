@@ -66,7 +66,9 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     if (!$errors) {
         $pdo = db();
         try {
+            // Save booking and passenger records together
             $pdo->beginTransaction();
+            // Lock departure before rechecking available seats
             $locked = q("SELECT d.departure_id, d.total_slots, d.status FROM departures d WHERE d.departure_id = ? FOR UPDATE", [$depId])->fetch();
             $booked = (int)q("SELECT COALESCE(SUM(pax),0) FROM bookings WHERE departure_id = ? AND booking_status <> 'cancelled'", [$depId])->fetchColumn();
             $left = (int)$locked['total_slots'] - $booked;

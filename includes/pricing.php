@@ -41,6 +41,7 @@ function build_quote(array $package, array $departure, int $pax, array $addons,
     ]];
 
     $discount = 0.0;
+    // Apply group discounts to fares only
     if ($pax >= GROUP_DISCOUNT_MIN_PAX) {
         $discount = round($fare * GROUP_DISCOUNT_RATE, 2);
         $items[] = [

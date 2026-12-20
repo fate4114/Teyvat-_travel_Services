@@ -198,3 +198,6 @@ a.kpi:hover { border-color: var(--dark-border-strong); }
     .filter-bar .wide { grid-column: auto; }
     .portal header { padding: 1rem 16px; }
 }
+
+.inquiry-entry { overflow-wrap: anywhere; margin: 1rem 0; }
+.inquiry-entry p { margin: .6rem 0; }
