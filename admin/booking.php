@@ -125,7 +125,7 @@ require __DIR__ . '/../includes/header.php';
                 <td><?= e($p['special_requests']) ?></td>
                 <td class="actions">
                     <a class="btn btn-small" href="passenger-edit.php?id=<?= (int)$p['passenger_id'] ?>">Edit</a>
-                    <form method="post" class="inline-form" data-confirm="Remove <?= e($p['full_name']) ?> from this booking?">
+                    <form method="post" class="inline-form" data-confirm="Delete the passenger record for <?= e($p['full_name']) ?>? The seat stays reserved and the invoice total stays the same.">
                         <?= csrf_field() ?>
                         <input type="hidden" name="booking_id" value="<?= (int)$id ?>">
                         <input type="hidden" name="action" value="delete_passenger">

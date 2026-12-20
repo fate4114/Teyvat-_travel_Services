@@ -80,7 +80,7 @@ require __DIR__ . '/../includes/header.php';
                 <td><?= e($p['nation']) ?> · <?= e(fmt_date($p['departure_date'])) ?></td>
                 <td class="actions">
                     <a class="btn btn-small" href="passenger-edit.php?id=<?= (int)$p['passenger_id'] ?>">Edit</a>
-                    <form method="post" class="inline-form" data-confirm="Delete passenger <?= e($p['full_name']) ?>?">
+                    <form method="post" class="inline-form" data-confirm="Delete the passenger record for <?= e($p['full_name']) ?>? The seat stays reserved and the invoice total stays the same.">
                         <?= csrf_field() ?>
                         <input type="hidden" name="passenger_id" value="<?= (int)$p['passenger_id'] ?>">
                         <input type="hidden" name="back" value="<?= e($back) ?>">

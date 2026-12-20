@@ -159,7 +159,7 @@ require __DIR__ . '/../includes/header.php';
                 <td class="num"><?= peso($r['amount_paid']) ?></td>
                 <td><?= status_badge($r['booking_status']) ?></td>
                 <td><?= status_badge($r['payment_status']) ?></td>
-                <td><?php if ($r['booking_status'] === 'pending'): ?>
+                <td><?php if ($r['booking_status'] === 'pending' && first_payment_remaining($r) > 0): ?>
                         <span class="countdown" data-deadline="<?= e(date('c', strtotime($r['payment_deadline']))) ?>"><span class="cd-text"><?= e(fmt_date($r['payment_deadline'], 'd M, g:i A')) ?></span></span>
                     <?php else: ?>—<?php endif; ?></td>
                 <td><a class="btn btn-small" href="booking.php?id=<?= (int)$r['booking_id'] ?>">Manage</a></td>

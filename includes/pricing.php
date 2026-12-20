@@ -25,6 +25,46 @@ function tier_of($price): string
     return (float)$price <= TIER_LIMIT ? 'Standard' : 'Expedition';
 }
 
+// Credit payments toward the first obligation
+function first_payment_remaining(array $booking): float
+{
+    return max(0.0, round((float)$booking['amount_due_now'] - (float)$booking['amount_paid'], 2));
+}
+
+function first_payment_deadline(string $departure, DateTimeImmutable $now): DateTimeImmutable
+{
+    $window = $now->modify('+' . PAYMENT_WINDOW_HOURS . ' hours');
+    $cutoff = (new DateTimeImmutable($departure . ' 23:59:59', $now->getTimezone()))->modify('-1 day');
+    return $window < $cutoff ? $window : $cutoff;
+}
+
+// Match the invoice's monthly schedule
+function installment_due(DateTimeImmutable $first, int $offset): DateTimeImmutable
+{
+    return $first->modify('+' . $offset . ' month');
+}
+
+// Offer only schedules that fit
+function payment_options(string $departure, DateTimeImmutable $now): array
+{
+    $first = first_payment_deadline($departure, $now);
+    $plans = [];
+    $terms = [];
+    if ($first > $now) {
+        $plans['full'] = PAYMENT_PLANS['full'];
+        if ($first->format('Y-m-d') < balance_due_date($departure)) {
+            $plans['downpayment'] = PAYMENT_PLANS['downpayment'];
+        }
+        for ($n = 3; $n <= 6; $n++) {
+            if (installment_due($first, $n - 1)->format('Y-m-d') < $departure) {
+                $terms[] = $n;
+            }
+        }
+        if ($terms) $plans['installment'] = 'Monthly installments';
+    }
+    return [$plans, $terms];
+}
+
 function build_quote(array $package, array $departure, int $pax, array $addons,
                      string $plan, ?int $months, ?DateTimeImmutable $now = null): array
 {
@@ -84,11 +124,7 @@ function build_quote(array $package, array $departure, int $pax, array $addons,
         $months = null;
     }
 
-    $deadline = $now->modify('+' . PAYMENT_WINDOW_HOURS . ' hours');
-    $latest = (new DateTimeImmutable($departure['departure_date'] . ' 00:00:00'))->modify('-1 day');
-    if ($deadline > $latest) {
-        $deadline = $latest;
-    }
+    $deadline = first_payment_deadline($departure['departure_date'], $now);
 
     return [
         'items'              => $items,
@@ -120,7 +156,7 @@ function installment_schedule(array $booking): array
     $paid = (float)$booking['amount_paid'];
     for ($i = 0; $i < $months; $i++) {
         $amount = $i === $months - 1 ? round((float)$booking['total_amount'] - $each * ($months - 1), 2) : $each;
-        $due = $first->modify('+' . $i . ' month');
+        $due = installment_due($first, $i);
         $isPaid = $paid + 0.001 >= $amount;
         $paid = max(0, $paid - $amount);
         $rows[] = ['no' => $i + 1, 'due' => $due->format('Y-m-d H:i:s'), 'amount' => $amount, 'paid' => $isPaid];

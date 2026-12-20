@@ -84,7 +84,7 @@ function render_deadlines(array $b): void
     if (!$live) {
         return;
     }
-    $firstDue = (float)$b['amount_paid'] + 0.001 < (float)$b['amount_due_now'];
+    $firstDue = first_payment_remaining($b) > 0;
     ?>
     <div class="deadlines">
         <div class="deadline-box">
@@ -94,7 +94,7 @@ function render_deadlines(array $b): void
         </div>
         <?php if ($firstDue): ?>
             <div class="deadline-box warn">
-                <span class="label">Pay <?= peso($b['amount_due_now']) ?> by <?= e(fmt_date($b['payment_deadline'], 'd M Y, g:i A')) ?></span>
+                <span class="label">Pay <?= peso(first_payment_remaining($b)) ?> by <?= e(fmt_date($b['payment_deadline'], 'd M Y, g:i A')) ?></span>
                 <span class="countdown big" data-deadline="<?= e(date('c', strtotime($b['payment_deadline']))) ?>">
                     <span class="cd-text"><?= e(fmt_date($b['payment_deadline'], 'd M Y, g:i A')) ?></span></span>
             </div>
