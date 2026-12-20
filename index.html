@@ -19,6 +19,8 @@
                 <li><a href="fontaine.html">Fontaine</a></li>
                 <li><a href="natlan.html">Natlan</a></li>
                 <li><a href="snezhnaya.html">Snezhnaya</a></li>
+                <li><a href="catalog.php">Book Online</a></li>
+                <li><a href="login.php">Sign In</a></li>
             </ul>
         </nav>
     </header>
@@ -44,7 +46,7 @@
                     <h3>Mondstadt</h3>
                     <span class="price-badge">12,500 PHP / Pax</span>
                     <p>City of Freedom.</p>
-                    <img src="mondstadt.png" alt="Mondstadt" class="card-img">
+                    <img src="Mondstadt.png" alt="Mondstadt" class="card-img">
                     <a href="mondstadt.html" class="btn">View Package</a>
                 </div>
 
@@ -122,94 +124,16 @@
         
         <section class="booking-section" id="portalSection">
             <h2>Client Reservation &amp; Inquiry Portal</h2>
-            
-            
-            <div class="form-tabs">
-                <button type="button" class="tab-btn active" id="tabBooking" onclick="switchPortalMode('booking')">Tour Reservation Form</button>
-                <button type="button" class="tab-btn" id="tabInquiry" onclick="switchPortalMode('inquiry')">General Client Inquiry</button>
+            <div class="portal-cta" id="bookingForm">
+                <p>Reservations now go through your Teyvat Travel account, so your bookings, invoices, payment deadlines and passenger records are saved and tracked by the Director.</p>
+                <p>
+                    <a href="catalog.php" class="btn">Browse packages &amp; book</a>
+                    <a href="login.php" class="btn">Sign in</a>
+                    <a href="register.php" class="btn">Create an account</a>
+                </p>
             </div>
-
-           
-            <form id="bookingForm" class="booking-form" novalidate>
-                <div class="form-group">
-                    <label for="nationSelect">Select Destination Nation:</label>
-                    <select id="nationSelect" name="nationSelect" onchange="calculateTotal()">
-                        <option value="12500">Mondstadt (12,500 PHP / Person)</option>
-                        <option value="15000">Liyue (15,000 PHP / Person)</option>
-                        <option value="18000">Inazuma (18,000 PHP / Person)</option>
-                        <option value="14000">Sumeru (14,000 PHP / Person)</option>
-                        <option value="20000">Fontaine (20,000 PHP / Person)</option>
-                        <option value="16500">Natlan (16,500 PHP / Person)</option>
-                        <option value="22000">Snezhnaya (22,000 PHP / Person)</option>
-                    </select>
-                </div>
-
-                <div class="form-group">
-                    <label for="fullname">Full Name:</label>
-                    <input type="text" id="fullname" name="fullname" placeholder="e.g., Lumine Traveler">
-                    <span class="error-msg" id="errFullname">Please enter a valid full name (at least 2 characters).</span>
-                </div>
-
-                <div class="form-group">
-                    <label for="email">Email Address:</label>
-                    <input type="email" id="email" name="email" placeholder="example@email.com">
-                    <span class="error-msg" id="errEmail">Please enter a valid email address.</span>
-                </div>
-
-                <div class="form-group">
-                    <label for="phone">Phone Number:</label>
-                    <input type="tel" id="phone" name="phone" placeholder="+63 912 345 6789">
-                    <span class="error-msg" id="errPhone">Please enter a valid contact number (at least 10 digits).</span>
-                </div>
-
-                <div class="form-group">
-                    <label for="travelDate">Preferred Travel Date:</label>
-                    <input type="date" id="travelDate" name="travelDate">
-                    <span class="error-msg" id="errDate">Please select a valid future travel date.</span>
-                </div>
-
-                <div class="form-group">
-                    <label for="pax">Number of Guests (Pax):</label>
-                    <input type="number" id="pax" name="pax" min="1" max="20" value="1" oninput="calculateTotal()">
-                    <span class="error-msg" id="errPax">Number of guests must be between 1 and 20.</span>
-                </div>
-
-                <div class="form-group">
-                    <label for="paymentType">Payment Option:</label>
-                    <select id="paymentType" name="paymentType" onchange="calculateTotal()">
-                        <option value="full">Full Payment (100%)</option>
-                        <option value="downpayment">Down Payment / Reservation Fee (20%)</option>
-                        <option value="installment">Staggered / Installment Payment</option>
-                    </select>
-                </div>
-
-                <div class="form-group" id="installmentGroup" style="display: none;">
-                    <label for="installmentMonths">Installment Duration:</label>
-                    <select id="installmentMonths" name="installmentMonths" onchange="calculateTotal()">
-                        <option value="3">3 Months Plan</option>
-                        <option value="4">4 Months Plan</option>
-                        <option value="5">5 Months Plan</option>
-                        <option value="6">6 Months Plan</option>
-                    </select>
-                </div>
-
-                <div class="price-summary">
-                    <p style="font-size: 0.95rem; color: #555;">Original Amount: <span id="originalPrice">12,500</span> PHP</p>
-                    <p id="discountRow" style="display: none; font-size: 0.95rem; color: #e67e22; font-weight: bold;">
-                        Group Discount (10% Off): -<span id="discountPrice">0</span> PHP
-                    </p>
-                    <h3 style="margin-top: 0.3rem;">Total Package Amount: <span id="totalPrice">12,500</span> PHP</h3>
-                    <p style="margin-top: 0.5rem;"><strong>Initial Amount Due Today:</strong> <span id="amountDue">12,500</span> PHP</p>
-                    <p id="monthlyBreakdown" style="display: none; color: #27ae60; font-weight: bold; margin-top: 0.3rem;">
-                        Monthly Installment: <span id="monthlyAmount">0</span> PHP / month
-                    </p>
-                </div>
-
-                <button type="submit" class="btn btn-submit">Submit Booking Request</button>
-            </form>
-
-           
-            <form id="inquiryForm" class="booking-form" style="display: none;" novalidate>
+            <h3>General Client Inquiry</h3>
+            <form id="inquiryForm" class="booking-form" novalidate>
                 <div class="form-group">
                     <label for="inqName">Full Name:</label>
                     <input type="text" id="inqName" name="inqName" placeholder="e.g., Aether Traveler">
@@ -250,37 +174,6 @@
 
                 <button type="submit" class="btn btn-submit">Send Client Inquiry</button>
             </form>
-
-           
-            <div id="receiptContainer" style="display: none; margin-top: 2rem; padding: 1.5rem; background-color: #e8f8f5; border: 2px dashed #2ecc71; border-radius: 8px;">
-                <div style="background-color: #d4edda; color: #155724; padding: 0.8rem; border-radius: 5px; margin-bottom: 1rem; border: 1px solid #c3e6cb; font-weight: bold; text-align: center;">
-                    ✔ Thank you! Your reservation has been successfully confirmed.
-                </div>
-                <h3 style="color: #27ae60; margin-bottom: 1rem;">Booking Confirmation Receipt</h3>
-                <p><strong>Selected Destination:</strong> <span id="rNation"></span></p>
-                <p><strong>Guest Name:</strong> <span id="rName"></span></p>
-                <p><strong>Email:</strong> <span id="rEmail"></span></p>
-                <p><strong>Phone:</strong> <span id="rPhone"></span></p>
-                <p><strong>Travel Date:</strong> <span id="rDate"></span></p>
-                <p><strong>Number of Guests:</strong> <span id="rPax"></span></p>
-                <p><strong>Payment Mode Selected:</strong> <span id="rPaymentType"></span></p>
-                <hr style="border: 0; border-top: 1px dashed #2ecc71; margin: 1rem 0;">
-                <p><strong>Original Package Amount:</strong> <span id="rOriginal"></span> PHP</p>
-                <p id="rDiscountRow" style="display: none; color: #e67e22; font-weight: bold;">
-                    <strong>Group Discount (10% Off):</strong> -<span id="rDiscount"></span> PHP
-                </p>
-                <h4 style="color: #2980b9; margin-top: 0.5rem;">Total Package Amount: <span id="rTotal"></span> PHP</h4>
-                <h4 style="color: #27ae60; margin-top: 0.5rem;">Amount Due Today: <span id="rAmountDue"></span> PHP</h4>
-                <p id="rMonthlyNote" style="display: none; font-weight: bold; color: #e67e22; margin-top: 0.3rem;">
-                    Monthly Plan: <span id="rMonthlyText"></span>
-                </p>
-                <p style="font-size: 0.85rem; color: #7f8c8d; margin-top: 0.5rem;">* A confirmation copy has been generated for the Director of Operations.</p>
-                
-                <button type="button" onclick="cancelReservation()" style="margin-top: 1rem; padding: 0.6rem 1.2rem; background-color: #e74c3c; color: #fff; border: none; border-radius: 4px; font-weight: bold; cursor: pointer;">
-                    Cancel Reservation
-                </button>
-            </div>
-
             <div id="inquiryReceiptContainer" style="display: none; margin-top: 2rem; padding: 1.5rem; background-color: #eef6fc; border: 2px dashed #3498db; border-radius: 8px;">
                 <div style="background-color: #d1ecf1; color: #0c5460; padding: 0.8rem; border-radius: 5px; margin-bottom: 1rem; border: 1px solid #bee5eb; font-weight: bold; text-align: center;">
                     ✔ Inquiry Logged! Our travel specialists will respond to your email shortly.
