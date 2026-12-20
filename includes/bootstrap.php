@@ -94,7 +94,7 @@ function base_url(): string
     if ($base === null) {
         $dir = str_replace('\\', '/', dirname($_SERVER['SCRIPT_NAME'] ?? '/'));
         if (basename(dirname($_SERVER['SCRIPT_FILENAME'] ?? '')) === 'admin') {
-            $dir = dirname($dir);
+            $dir = str_replace('\\', '/', dirname($dir));
         }
         $base = rtrim($dir, '/');
     }
