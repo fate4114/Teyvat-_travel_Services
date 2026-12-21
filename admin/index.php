@@ -15,6 +15,8 @@ $upcoming = q("SELECT COUNT(*) AS deps, COALESCE(SUM(total_slots),0) AS slots, C
                FROM v_departure_availability WHERE status = 'open' AND departure_date > CURDATE()")->fetch();
 $overdue = (int)q("SELECT COUNT(*) FROM bookings WHERE booking_status = 'pending' AND amount_paid < amount_due_now AND payment_deadline < NOW()")->fetchColumn();
 
+$view = get_str('view', 10);
+if (!in_array($view, ['queue','invoices'], true)) $view = 'dash';
 $search = get_str('q', 80);
 $bStatus = get_str('status', 12);
 $bStatus = in_array($bStatus, BOOKING_STATUSES, true) ? $bStatus : '';
@@ -61,18 +63,19 @@ $rows = q("SELECT b.booking_id, b.invoice_no, b.pax, b.total_amount, b.amount_pa
            ORDER BY FIELD(b.booking_status, 'pending', 'confirmed', 'completed', 'cancelled'), b.created_at DESC
            LIMIT ? OFFSET ?", array_merge($params, [$perPage, $offset]))->fetchAll();
 
-$qs = function (array $override = []) use ($search, $bStatus, $pStatus, $nation, $from, $to, $onlyOverdue) {
-    $q = array_filter(['q' => $search, 'status' => $bStatus, 'payment' => $pStatus, 'nation' => $nation,
+$qs = function (array $override = []) use ($view, $search, $bStatus, $pStatus, $nation, $from, $to, $onlyOverdue) {
+    $q = array_filter(['view'=>$view,'q' => $search, 'status' => $bStatus, 'payment' => $pStatus, 'nation' => $nation,
                        'from' => $from, 'to' => $to, 'overdue' => $onlyOverdue ? '1' : ''], fn($v) => $v !== '');
     return http_build_query(array_merge($q, $override));
 };
 
-$title = 'Director Dashboard';
-$active = 'dash';
+$title = ['dash'=>'Overview', 'queue'=>'Manage bookings', 'invoices'=>'Invoices'][$view];
+$active = $view;
 require __DIR__ . '/../includes/header.php';
 ?>
+<?php if ($view === 'dash'): ?>
 <section class="panel">
-    <h1>Director Dashboard</h1>
+    <h1>Operations overview</h1>
     <p class="muted">Live figures as of <?= e(date('d M Y, g:i A')) ?></p>
     <div class="kpi-grid">
         <a class="kpi" href="?">
@@ -103,9 +106,22 @@ require __DIR__ . '/../includes/header.php';
     </div>
 </section>
 
+<div class="insights">
+<section class="panel"><span class="kicker">Reservations by status</span><h2>Booking mix</h2>
+<?php foreach (BOOKING_STATUSES as $state): ?>
+<div class="mix"><?= e(ucfirst($state)) ?><progress class="<?= e($state) ?>" max="<?= max(1,(int)$k['total_bookings']) ?>" value="<?= (int)$k[$state] ?>"></progress><?= (int)$k[$state] ?></div>
+<?php endforeach; ?></section>
+<section class="panel"><span class="kicker">Next departures</span><h2>On the calendar</h2>
+<?php $calendar = q("SELECT p.nation,a.departure_date,a.slots_left FROM v_departure_availability a JOIN packages p ON p.package_id=a.package_id WHERE p.is_active=1 AND a.status='open' AND a.departure_date>CURDATE() ORDER BY a.departure_date LIMIT 4")->fetchAll();
+if (!$calendar): ?><p>No upcoming departures.</p><?php endif; ?>
+<?php foreach ($calendar as $trip): ?>
+<div class="mix"><b><?= e(fmt_date($trip['departure_date'],'M j')) ?></b><?= e($trip['nation']) ?><span class="badge"><?= (int)$trip['slots_left'] ?> left</span></div>
+<?php endforeach; ?></section></div>
+<?php endif; ?>
 <section class="panel">
-    <h2>Booking queue</h2>
+    <?php if ($view === 'dash'): ?><h2>Booking queue</h2><?php else: ?><h1><?= e($title) ?></h1><?php endif; ?>
     <form method="get" class="filter-bar" aria-label="Search and filter bookings">
+        <input type="hidden" name="view" value="<?= e($view) ?>">
         <label class="wide">Search
             <input type="search" name="q" maxlength="80" value="<?= e($search) ?>" placeholder="Invoice no., customer, email or passenger">
         </label>
@@ -138,7 +154,7 @@ require __DIR__ . '/../includes/header.php';
         <label class="check"><input type="checkbox" name="overdue" value="1" <?= $onlyOverdue ? 'checked' : '' ?>> Overdue only</label>
         <div class="filter-actions">
             <button type="submit" class="btn">Search</button>
-            <a class="btn btn-ghost" href="index.php">Reset</a>
+            <a class="btn btn-ghost" href="?view=<?= e($view) ?>">Reset</a>
         </div>
     </form>
 
@@ -146,7 +162,7 @@ require __DIR__ . '/../includes/header.php';
     <div class="table-wrap">
     <table class="queue">
         <thead><tr><th>Invoice</th><th>Customer</th><th>Trip</th><th class="num">Pax</th><th class="num">Total</th>
-            <th class="num">Paid</th><th>Status</th><th>Payment</th><th>Deadline</th><th></th></tr></thead>
+            <th class="num">Paid</th><?php if ($view === 'invoices'): ?><th>Balance</th><?php endif; ?><th>Status</th><th>Payment</th><th>Deadline</th><th></th></tr></thead>
         <tbody>
         <?php foreach ($rows as $r):
             $late = $r['booking_status'] === 'pending' && (float)$r['amount_paid'] < (float)$r['amount_due_now'] && strtotime($r['payment_deadline']) < time(); ?>
@@ -157,6 +173,7 @@ require __DIR__ . '/../includes/header.php';
                 <td class="num"><?= (int)$r['pax'] ?></td>
                 <td class="num"><?= peso($r['total_amount']) ?></td>
                 <td class="num"><?= peso($r['amount_paid']) ?></td>
+                <?php if ($view === 'invoices'): ?><td class="num"><?= $r['booking_status'] === 'cancelled' ? '—' : peso(max(0,$r['total_amount']-$r['amount_paid'])) ?></td><?php endif; ?>
                 <td><?= status_badge($r['booking_status']) ?></td>
                 <td><?= status_badge($r['payment_status']) ?></td>
                 <td><?php if ($r['booking_status'] === 'pending' && first_payment_remaining($r) > 0): ?>

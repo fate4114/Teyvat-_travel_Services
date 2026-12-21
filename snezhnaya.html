@@ -1,99 +1,135 @@
-<!DOCTYPE html>
+<!doctype html>
+
 <html lang="en">
-    
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
     <title>Snezhnaya Tour - Teyvat Travel Services</title>
-    <link rel="stylesheet" href="css/style.css">
-</head>
-<body>
-
-    <header>
+    <link href="css/style.css" rel="stylesheet" />
+  </head>
+  <body>
+    <header class="mast">
+      <a class="brand" href="index.html"
+        ><img alt="" src="art/mark.webp" /><span>TEYVAT<small>Travel Services</small></span></a
+      >
+      <details>
+        <summary aria-label="Navigation menu">☰</summary>
         <nav>
-            <div class="logo">Teyvat Travel Services</div>
-            <ul>
-                <li><a href="index.html">Home</a></li>
-                <li><a href="mondstadt.html">Mondstadt</a></li>
-                <li><a href="liyue.html">Liyue</a></li>
-                <li><a href="inazuma.html">Inazuma</a></li>
-                <li><a href="sumeru.html">Sumeru</a></li>
-                <li><a href="fontaine.html">Fontaine</a></li>
-                <li><a href="natlan.html">Natlan</a></li>
-                <li><a href="snezhnaya.html">Snezhnaya</a></li>
-                <li><a href="catalog.php">Book Online</a></li>
-                <li><a href="login.php">Sign In</a></li>
-            </ul>
+          <a href="index.html">Home</a><a href="catalog.php">Browse packages</a
+          ><a href="index.html#portalSection">Send an inquiry</a><a href="login.php">Traveler sign in</a
+          ><a href="register.php">Create account</a><a href="admin/login.php">Director sign in</a>
         </nav>
+      </details>
     </header>
-
     <main>
-       
-        <section class="hero">
-            <img src="Snezhnaya.png" alt="Zapolyarny Palace" class="nation-banner">
-            <div class="hero-content">
-                <h1>Snezhnaya: The Eternal White Tundra</h1>
-                <p>A majestic winter expedition exploring frosted architectural marvels, grand palaces, and cozy alpine chalets under the aurora.</p>
-                
-            </div>
-        </section>
-
-       
-        <div class="image-gallery">
-            <figure class="gallery-item">
-                <img src="Snezhnaya4.png" alt="Zapolyarny Palace, Snezhnaya" class="nation-banner">
-                <figcaption class="feature-card feature-card--top-left">
-                    <h3>Zapolyarny Palace</h3>
-                    <p>A magnificent palace in Snezhnaya that serves as the headquarters of the Fatui and the residence of the Tsaritsa. Known for its imposing architecture and mysterious atmosphere, it stands as a symbol of the Fatui's power and influence, housing important figures who carry out the Tsaritsa's ambitions.</p>
-                </figcaption>
-            </figure>
-            <figure class="gallery-item">
-                <img src="Snezhnaya3.png" alt="House of Hesperides, Snezhnaya" class="nation-banner">
-                <figcaption class="feature-card feature-card--bottom-right">
-                    <h3>House of Hesperides</h3>
-                    <p>A magnificent mansion located in the snowy mountains of Snezhnaya, known as the residence of the mysterious Snow Maiden, Pavlina. Its grand architecture and intricate interiors hide numerous secrets, puzzles, and forgotten stories, making it an intriguing destination for travelers exploring the frozen region.</p>
-                </figcaption>
-            </figure>
-            <figure class="gallery-item">
-                <img src="Snezhnaya2.png" alt="Okurov, Snezhnaya" class="nation-banner">
-                <figcaption class="feature-card feature-card--top-left">
-                    <h3>Okurov</h3>
-                    <p>A hidden settlement in Flamefeather Valley, Snezhnaya, featuring an unusual underground environment filled with lush vegetation and distinctive lifeforms. Its mysterious surroundings and forgotten structures reveal a different side of the frozen region, making it an intriguing place for travelers to explore.</p>
-                </figcaption>
-            </figure>
-            <figure class="gallery-item">
-                <img src="Snezhnaya1.png" alt="White Birch Snowgrave, Snezhnaya" class="nation-banner">
-                <figcaption class="feature-card feature-card--bottom-right">
-                    <h3>White Birch Snowgrave</h3>
-                    <p>A remote and snow-covered region in northern Snezhnaya, known for its harsh blizzards, frozen landscapes, and ancient landmarks. It is home to the Pilgrimage to the Sacred Gorge and the magnificent Pale Crown Palace, holding deep historical and mysterious significance within the region. Its icy surroundings offer a challenging yet fascinating destination for travelers to explore.</p>
-                </figcaption>
-            </figure>
+      <section class="hero">
+        <img alt="Zapolyarny Palace" class="nation-banner" src="art/Snezhnaya0.webp" />
+        <div class="hero-content">
+          <h1>Snezhnaya: The Eternal White Tundra</h1>
+          <p>
+            A majestic winter expedition exploring frosted architectural marvels, grand palaces, and cozy
+            alpine chalets under the aurora.
+          </p>
         </div>
-
-       
-        <section class="package-details">
-            <h2>Tour Package Details</h2>
-            <ul>
-                <li><strong>Duration:</strong> 5 Days / 4 Nights</li>
-                <li><strong>Highlights:</strong> White Birch Snowgrave, Okurov, House of Hesperides, and Zapolyarny Palace</li>
-                <li><strong>Inclusions:</strong> Thermal Winter Coat Rental, Warm Fire-Cured Stew, Private Transport</li>
-                <li><strong>Price:</strong> 22,000 PHP / Person</li>
-            </ul>
-        </section>
-
-       
-        <section class="booking-cta" style="text-align: center; margin: 2rem; padding: 2rem; background-color: #fff; border-radius: 8px; box-shadow: 0 2px 5px rgba(0,0,0,0.1);">
-            <h2>Ready to Experience Snezhnaya?</h2>
-            <p style="margin-top: 0.5rem; color: #555;">Pick a departure date and reserve online with your Teyvat Travel account.</p>
-            <div style="margin-top: 1.5rem; display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap;">
-                <a href="package.php?id=7" class="btn" style="padding: 0.8rem 1.5rem; font-size: 1.05rem;">Book This Package Now</a>
-                <a href="index.html" class="btn" style="padding: 0.8rem 1.5rem; font-size: 1.05rem;">Back to Home</a>
-            </div>
-        </section>
+      </section>
+      <div class="image-gallery">
+        <figure class="gallery-item">
+          <img
+            alt="Zapolyarny Palace, Snezhnaya"
+            class="nation-banner"
+            loading="lazy"
+            src="art/Snezhnaya1.webp"
+          />
+          <figcaption class="feature-card feature-card--top-left">
+            <h3>Zapolyarny Palace</h3>
+            <p>
+              A magnificent palace in Snezhnaya that serves as the headquarters of the Fatui and the residence
+              of the Tsaritsa. Known for its imposing architecture and mysterious atmosphere, it stands as a
+              symbol of the Fatui's power and influence, housing important figures who carry out the
+              Tsaritsa's ambitions.
+            </p>
+          </figcaption>
+        </figure>
+        <figure class="gallery-item">
+          <img
+            alt="House of Hesperides, Snezhnaya"
+            class="nation-banner"
+            loading="lazy"
+            src="art/Snezhnaya2.webp"
+          />
+          <figcaption class="feature-card feature-card--bottom-right">
+            <h3>House of Hesperides</h3>
+            <p>
+              A magnificent mansion located in the snowy mountains of Snezhnaya, known as the residence of the
+              mysterious Snow Maiden, Pavlina. Its grand architecture and intricate interiors hide numerous
+              secrets, puzzles, and forgotten stories, making it an intriguing destination for travelers
+              exploring the frozen region.
+            </p>
+          </figcaption>
+        </figure>
+        <figure class="gallery-item">
+          <img alt="Okurov, Snezhnaya" class="nation-banner" loading="lazy" src="art/Snezhnaya3.webp" />
+          <figcaption class="feature-card feature-card--top-left">
+            <h3>Okurov</h3>
+            <p>
+              A hidden settlement in Flamefeather Valley, Snezhnaya, featuring an unusual underground
+              environment filled with lush vegetation and distinctive lifeforms. Its mysterious surroundings
+              and forgotten structures reveal a different side of the frozen region, making it an intriguing
+              place for travelers to explore.
+            </p>
+          </figcaption>
+        </figure>
+        <figure class="gallery-item">
+          <img
+            alt="White Birch Snowgrave, Snezhnaya"
+            class="nation-banner"
+            loading="lazy"
+            src="art/Snezhnaya4.webp"
+          />
+          <figcaption class="feature-card feature-card--bottom-right">
+            <h3>White Birch Snowgrave</h3>
+            <p>
+              A remote and snow-covered region in northern Snezhnaya, known for its harsh blizzards, frozen
+              landscapes, and ancient landmarks. It is home to the Pilgrimage to the Sacred Gorge and the
+              magnificent Pale Crown Palace, holding deep historical and mysterious significance within the
+              region. Its icy surroundings offer a challenging yet fascinating destination for travelers to
+              explore.
+            </p>
+          </figcaption>
+        </figure>
+      </div>
+      <section class="package-details" id="details">
+        <h2>Tour Package Details</h2>
+        <ul>
+          <li><strong>Duration:</strong> 5 Days / 4 Nights</li>
+          <li>
+            <strong>Highlights:</strong> White Birch Snowgrave, Okurov, House of Hesperides, and Zapolyarny
+            Palace
+          </li>
+          <li>
+            <strong>Inclusions:</strong> Thermal Winter Coat Rental, Warm Fire-Cured Stew, Private Transport
+          </li>
+          <li><strong>Price:</strong> 22,000 PHP / Person</li>
+        </ul>
+      </section>
+      <section class="booking-cta">
+        <h2>Ready to Experience Snezhnaya?</h2>
+        <p>Pick a departure date and reserve online with your Teyvat Travel account.</p>
+        <div>
+          <a class="btn" href="package.php?id=7">Book This Package Now</a>
+          <a class="btn" href="index.html">Back to Home</a>
+        </div>
+      </section>
     </main>
-
     <footer>
-       
+      <a class="brand" href="index.html"
+        ><img alt="" src="art/mark.webp" /><span>TEYVAT<small>Travel Services</small></span></a
+      >
+      <nav>
+        <a href="index.html#destinations">Destinations</a><a href="catalog.php">Packages</a
+        ><a href="my-bookings.php">My bookings</a><a href="index.html#portalSection">Inquiries</a
+        ><a href="admin/login.php">Director access</a>
+      </nav>
     </footer>
-</body>
+  </body>
 </html>

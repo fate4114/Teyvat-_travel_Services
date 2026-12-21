@@ -68,8 +68,8 @@ $active = 'catalog';
 require __DIR__ . '/includes/header.php';
 ?>
 <section class="panel">
-    <h1>Tour Package Catalog</h1>
-    <p class="muted">Live availability from our booking system. Slots update as travelers book.</p>
+    <h1>Explore tour packages</h1>
+    <p class="muted">Compare guided trips across all seven regions of Teyvat.</p>
 
     <form method="get" class="filter-bar" aria-label="Filter packages">
         <label>Nation
@@ -111,6 +111,7 @@ require __DIR__ . '/includes/header.php';
     </form>
 </section>
 
+<p class="results"><?= count($packages) ?> packages found</p>
 <section class="package-grid">
     <?php if (!$packages): ?>
         <p class="panel">No packages match those filters. Try another month or fewer travelers.</p>

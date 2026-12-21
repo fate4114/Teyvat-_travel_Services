@@ -57,7 +57,7 @@ $active = 'login';
 require __DIR__ . '/header.php';
 ?>
 <section class="panel auth-panel">
-    <h1><?= $loginRole === 'director' ? 'Director Console' : 'Customer Sign In' ?></h1>
+    <h1><?= $loginRole === 'director' ? 'Director access' : 'Traveler account' ?></h1>
     <p class="muted"><?= $loginRole === 'director'
         ? 'Sign in to review reservations and manage packages.'
         : 'Sign in to book packages, track invoices and manage your passengers.' ?></p>

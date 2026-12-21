@@ -66,7 +66,7 @@ $items = load_items($id);
 $passengers = load_passengers($id);
 
 $title = 'Booking ' . $b['invoice_no'];
-$active = 'dash';
+$active = 'queue';
 require __DIR__ . '/../includes/header.php';
 ?>
 <section class="panel">

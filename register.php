@@ -54,7 +54,7 @@ $active = 'register';
 require __DIR__ . '/includes/header.php';
 ?>
 <section class="panel auth-panel">
-    <h1>Create a Customer Account</h1>
+    <h1>Create your account</h1>
     <p class="muted">Your bookings, invoices and passenger records are saved to your account.</p>
     <form method="post" class="stack-form" novalidate>
         <?= csrf_field() ?>

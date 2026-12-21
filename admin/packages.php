@@ -36,7 +36,7 @@ require __DIR__ . '/../includes/header.php';
 ?>
 <section class="panel">
     <div class="panel-head">
-        <h1>Tour Packages &amp; Slot Inventory</h1>
+        <h1>Manage packages</h1>
         <a class="btn" href="package-form.php">+ New package</a>
     </div>
     <div class="table-wrap">

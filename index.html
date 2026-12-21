@@ -1,201 +1,243 @@
-<!DOCTYPE html>
+<!doctype html>
+
 <html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
     <title>Teyvat Travel Services - Home</title>
-    <link rel="stylesheet" href="css/style.css">
-</head>
-<body>
-    <header>
+    <link href="css/style.css" rel="stylesheet" />
+  </head>
+  <body class="home">
+    <header class="mast">
+      <a class="brand" href="index.html"
+        ><img alt="" src="art/mark.webp" /><span>TEYVAT<small>Travel Services</small></span></a
+      >
+      <details>
+        <summary aria-label="Navigation menu">☰</summary>
         <nav>
-            <div class="logo">Teyvat Travel Services</div>
-            <ul>
-                <li><a href="index.html">Home</a></li>
-                <li><a href="mondstadt.html">Mondstadt</a></li>
-                <li><a href="liyue.html">Liyue</a></li>
-                <li><a href="inazuma.html">Inazuma</a></li>
-                <li><a href="sumeru.html">Sumeru</a></li>
-                <li><a href="fontaine.html">Fontaine</a></li>
-                <li><a href="natlan.html">Natlan</a></li>
-                <li><a href="snezhnaya.html">Snezhnaya</a></li>
-                <li><a href="catalog.php">Book Online</a></li>
-                <li><a href="login.php">Sign In</a></li>
-            </ul>
+          <a href="index.html">Home</a><a href="catalog.php">Browse packages</a
+          ><a href="index.html#portalSection">Send an inquiry</a><a href="login.php">Traveler sign in</a
+          ><a href="register.php">Create account</a><a href="admin/login.php">Director sign in</a>
         </nav>
+      </details>
     </header>
-
     <main>
-        <section class="hero">
-            <img src="Teyvat.png" alt="Teyvat Regions Banner" class="nation-banner">
-            <div class="hero-content hero-home"></div>
-        </section>
+      <section class="hero">
+        <div class="intro">
+          <img alt="" src="art/line.webp" />
+          <h1>Explore<br /><span>Teyvat</span></h1>
+          <p>Your gateway to the seven breathtaking nations of Teyvat.</p>
+        </div>
+        <div class="motto">7 Nations　✧　Endless Adventures</div>
+      </section>
+      <section class="destinations-section" id="destinations">
+        <h2>Featured destinations</h2>
+        <div aria-label="Filter tour packages" class="filter-controls" role="group">
+          <button class="filter-btn active" data-filter="all" type="button">All Nations (7)</button>
+          <button class="filter-btn" data-filter="budget" type="button">Standard Tier (≤ 15,000 PHP)</button>
+          <button class="filter-btn" data-filter="premium" type="button">
+            Expedition Tier (&gt; 15,000 PHP)
+          </button>
+        </div>
+        <div class="destinations-grid" id="destinationsGrid">
+          <div class="card" data-nation="Mondstadt" data-tier="budget">
+            <h3>Mondstadt</h3>
+            <span class="price-badge">12,500 PHP / Pax</span>
+            <p>City of Freedom.</p>
+            <img alt="Mondstadt" class="card-img" loading="lazy" src="art/Mondstadt0.webp" />
+            <a class="btn" href="mondstadt.html">View package →</a>
+          </div>
+          <div class="card" data-nation="Liyue" data-tier="budget">
+            <h3>Liyue</h3>
+            <span class="price-badge">15,000 PHP / Pax</span>
+            <p>The Harbor of Stone and Commerce.</p>
+            <img alt="Liyue" class="card-img" loading="lazy" src="art/Liyue0.webp" />
+            <a class="btn" href="liyue.html">View package →</a>
+          </div>
+          <div class="card" data-nation="Inazuma" data-tier="premium">
+            <h3>Inazuma</h3>
+            <span class="price-badge">18,000 PHP / Pax</span>
+            <p>The Realm of Eternal Thunder.</p>
+            <img alt="Inazuma" class="card-img" loading="lazy" src="art/Inazuma.webp" />
+            <a class="btn" href="inazuma.html">View package →</a>
+          </div>
+          <div class="card" data-nation="Sumeru" data-tier="budget">
+            <h3>Sumeru</h3>
+            <span class="price-badge">14,000 PHP / Pax</span>
+            <p>The City of Wisdom &amp; Rainforest Retreat.</p>
+            <img alt="Sumeru" class="card-img" loading="lazy" src="art/Sumeru.webp" />
+            <a class="btn" href="sumeru.html">View package →</a>
+          </div>
+          <div class="card" data-nation="Fontaine" data-tier="premium">
+            <h3>Fontaine</h3>
+            <span class="price-badge">20,000 PHP / Pax</span>
+            <p>The Capital of Justice, Steam, and Aquanics.</p>
+            <img alt="Fontaine" class="card-img" loading="lazy" src="art/Fontaine.webp" />
+            <a class="btn" href="fontaine.html">View package →</a>
+          </div>
+          <div class="card" data-nation="Natlan" data-tier="premium">
+            <h3>Natlan</h3>
+            <span class="price-badge">16,500 PHP / Pax</span>
+            <p>The Land of Ash, Hot Springs, and Valor.</p>
+            <img alt="Natlan" class="card-img" loading="lazy" src="art/Natlan.webp" />
+            <a class="btn" href="natlan.html">View package →</a>
+          </div>
+          <div class="card" data-nation="Snezhnaya" data-tier="premium">
+            <h3>Snezhnaya</h3>
+            <span class="price-badge">22,000 PHP / Pax</span>
+            <p>The Eternal White Tundra.</p>
+            <img alt="Snezhnaya" class="card-img" loading="lazy" src="art/Snezhnaya.webp" />
+            <a class="btn" href="snezhnaya.html">View package →</a>
+          </div>
+        </div>
+      </section>
+      <section class="booking-section" id="portalSection">
+        <div id="bookingForm">
+          <span class="kicker">Client inquiries</span>
+          <h2>Let’s plan your journey</h2>
+          <p>Ask about your trip or <a href="catalog.php">book a package</a>.</p>
 
-
-        <section id="destinations" class="destinations-section">
-            <h2>Featured Destinations (All 7 Nations)</h2>
-            
-            <div class="filter-controls" role="group" aria-label="Filter tour packages">
-                <button type="button" class="filter-btn active" data-filter="all">All Nations (7)</button>
-                <button type="button" class="filter-btn" data-filter="budget">Standard Tier (≤ 15,000 PHP)</button>
-                <button type="button" class="filter-btn" data-filter="premium">Expedition Tier (&gt; 15,000 PHP)</button>
+          <form action="inquiry.php" class="booking-form" id="inquiryForm" method="post" novalidate="">
+            <div class="form-group">
+              <label for="inqName">Full Name:</label>
+              <input
+                id="inqName"
+                maxlength="100"
+                name="inqName"
+                placeholder="e.g., Aether Traveler"
+                required=""
+                type="text"
+              />
+              <span class="error-msg" id="errInqName">Please enter your full name.</span>
             </div>
-
-            <div class="destinations-grid" id="destinationsGrid">
-                <div class="card" data-nation="Mondstadt" data-tier="budget">
-                    <h3>Mondstadt</h3>
-                    <span class="price-badge">12,500 PHP / Pax</span>
-                    <p>City of Freedom.</p>
-                    <img src="Mondstadt.png" alt="Mondstadt" class="card-img">
-                    <a href="mondstadt.html" class="btn">View Package</a>
-                </div>
-
-                <div class="card" data-nation="Liyue" data-tier="budget">
-                    <h3>Liyue</h3>
-                    <span class="price-badge">15,000 PHP / Pax</span>
-                    <p>The Harbor of Stone and Commerce.</p>
-                    <img src="liyue.png" alt="Liyue" class="card-img">
-                    <a href="liyue.html" class="btn">View Package</a>
-                </div>
-
-                <div class="card" data-nation="Inazuma" data-tier="premium">
-                    <h3>Inazuma</h3>
-                    <span class="price-badge">18,000 PHP / Pax</span>
-                    <p>The Realm of Eternal Thunder.</p>
-                    <img src="Inazuma.png" alt="Inazuma" class="card-img">
-                    <a href="inazuma.html" class="btn">View Package</a>
-                </div>
-
-                <div class="card" data-nation="Sumeru" data-tier="budget">
-                    <h3>Sumeru</h3>
-                    <span class="price-badge">14,000 PHP / Pax</span>
-                    <p>The City of Wisdom &amp; Rainforest Retreat.</p>
-                    <img src="Sumeru.png" alt="Sumeru" class="card-img">
-                    <a href="sumeru.html" class="btn">View Package</a>
-                </div>
-
-                <div class="card" data-nation="Fontaine" data-tier="premium">
-                    <h3>Fontaine</h3>
-                    <span class="price-badge">20,000 PHP / Pax</span>
-                    <p>The Capital of Justice, Steam, and Aquanics.</p>
-                    <img src="Fountain.png" alt="Fontaine" class="card-img">
-                    <a href="fontaine.html" class="btn">View Package</a>
-                </div>
-
-                <div class="card" data-nation="Natlan" data-tier="premium">
-                    <h3>Natlan</h3>
-                    <span class="price-badge">16,500 PHP / Pax</span>
-                    <p>The Land of Ash, Hot Springs, and Valor.</p>
-                    <img src="Natlan.png" alt="Natlan" class="card-img">
-                    <a href="natlan.html" class="btn">View Package</a>
-                </div>
-
-                <div class="card" data-nation="Snezhnaya" data-tier="premium">
-                    <h3>Snezhnaya</h3>
-                    <span class="price-badge">22,000 PHP / Pax</span>
-                    <p>The Eternal White Tundra.</p>
-                    <img src="Snezhnaya.png" alt="Snezhnaya" class="card-img">
-                    <a href="snezhnaya.html" class="btn">View Package</a>
-                </div>
+            <div class="form-group">
+              <label for="inqEmail">Email Address:</label>
+              <input
+                id="inqEmail"
+                maxlength="150"
+                name="inqEmail"
+                placeholder="example@email.com"
+                required=""
+                type="email"
+              />
+              <span class="error-msg" id="errInqEmail">Please enter a valid email address.</span>
             </div>
-        </section>
-
-        <section class="profile">
-            <h2>About the Director / Owner</h2>
-            <p>Founded by a former seasoned traveler, Teyvat Travel Services was born out of a passion for seamless exploration, cultural appreciation, and unforgettable journeys across all seven regions.</p>
-        </section>
-
-        <section class="faq-section">
-            <h2>Frequently Asked Questions (FAQs)</h2>
-            <div class="faq-item" style="background-color: #fcf4ff; border: 1px solid #b3c5ff; padding: 1.2rem; margin-bottom: 1rem; border-radius: 8px;">
-                <h3 style="margin-bottom: 0.5rem; color: #2c3e50; font-size: 1.05rem;">How do I book a tour with Teyvat Travel Services?</h3>
-                <p style="margin: 0; color: #555;">You can choose your destination from our navigation bar, click any card above, or use the interactive reservation and inquiry portal below.</p>
+            <div class="form-group">
+              <label for="inqPhone">Contact Number:</label>
+              <input
+                id="inqPhone"
+                maxlength="20"
+                name="inqPhone"
+                placeholder="+63 912 345 6789"
+                required=""
+                type="tel"
+              />
+              <span class="error-msg" id="errInqPhone">Please enter a valid contact number.</span>
             </div>
-            <div class="faq-item" style="background-color: #fcf4ff; border: 1px solid #b3c5ff; padding: 1.2rem; margin-bottom: 1rem; border-radius: 8px;">
-                <h3 style="margin-bottom: 0.5rem; color: #2c3e50; font-size: 1.05rem;">Are there discounts available for group tours?</h3>
-                <p style="margin: 0; color: #555;">Yes! We offer an automatic 10% group discount for bookings with 5 or more travelers (Pax).</p>
+            <div class="form-group">
+              <label for="inqNation">Preferred nation (optional)</label>
+              <select id="inqNation" name="inqNation">
+                <option value="General / All Nations">General / All 7 Nations</option>
+                <option value="Mondstadt">Mondstadt</option>
+                <option value="Liyue">Liyue</option>
+                <option value="Inazuma">Inazuma</option>
+                <option value="Sumeru">Sumeru</option>
+                <option value="Fontaine">Fontaine</option>
+                <option value="Natlan">Natlan</option>
+                <option value="Snezhnaya">Snezhnaya</option>
+              </select>
             </div>
-            <div class="faq-item" style="background-color: #fcf4ff; border: 1px solid #b3c5ff; padding: 1.2rem; margin-bottom: 1rem; border-radius: 8px;">
-                <h3 style="margin-bottom: 0.5rem; color: #2c3e50; font-size: 1.05rem;">Is transportation included in the tour packages?</h3>
-                <p style="margin: 0; color: #555;">All packages include localized travel accommodations such as Aquabus rides, carriage transports, or guided walking routes depending on the nation.</p>
+            <div class="form-group">
+              <label for="inqMessage">How can we help?</label>
+              <textarea
+                id="inqMessage"
+                maxlength="2000"
+                name="inqMessage"
+                placeholder="Ask about custom itineraries, group rates, or seasonal expeditions..."
+                required=""
+                rows="4"
+              ></textarea>
+              <span class="error-msg" id="errInqMessage"
+                >Please enter your inquiry message (at least 10 characters).</span
+              >
             </div>
-        </section>
-
-        
-        <section class="booking-section" id="portalSection">
-            <h2>Client Reservation &amp; Inquiry Portal</h2>
-            <div class="portal-cta" id="bookingForm">
-                <p>Reservations now go through your Teyvat Travel account, so your bookings, invoices, payment deadlines and passenger records are saved and tracked by the Director.</p>
-                <p>
-                    <a href="catalog.php" class="btn">Browse packages &amp; book</a>
-                    <a href="login.php" class="btn">Sign in</a>
-                    <a href="register.php" class="btn">Create an account</a>
-                </p>
-            </div>
-            <h3>General Client Inquiry</h3>
-            <form id="inquiryForm" class="booking-form" action="inquiry.php" method="post" novalidate>
-                <div class="form-group">
-                    <label for="inqName">Full Name:</label>
-                    <input type="text" id="inqName" maxlength="100" required name="inqName" placeholder="e.g., Aether Traveler">
-                    <span class="error-msg" id="errInqName">Please enter your full name.</span>
-                </div>
-
-                <div class="form-group">
-                    <label for="inqEmail">Email Address:</label>
-                    <input type="email" id="inqEmail" maxlength="150" required name="inqEmail" placeholder="example@email.com">
-                    <span class="error-msg" id="errInqEmail">Please enter a valid email address.</span>
-                </div>
-
-                <div class="form-group">
-                    <label for="inqPhone">Contact Number:</label>
-                    <input type="tel" id="inqPhone" maxlength="20" required name="inqPhone" placeholder="+63 912 345 6789">
-                    <span class="error-msg" id="errInqPhone">Please enter a valid contact number.</span>
-                </div>
-
-                <div class="form-group">
-                    <label for="inqNation">Preferred Nation of Interest (Optional):</label>
-                    <select id="inqNation" name="inqNation">
-                        <option value="General / All Nations">General / All 7 Nations</option>
-                        <option value="Mondstadt">Mondstadt</option>
-                        <option value="Liyue">Liyue</option>
-                        <option value="Inazuma">Inazuma</option>
-                        <option value="Sumeru">Sumeru</option>
-                        <option value="Fontaine">Fontaine</option>
-                        <option value="Natlan">Natlan</option>
-                        <option value="Snezhnaya">Snezhnaya</option>
-                    </select>
-                </div>
-
-                <div class="form-group">
-                    <label for="inqMessage">Inquiry Message / Custom Request:</label>
-                    <textarea id="inqMessage" maxlength="2000" required name="inqMessage" rows="4" style="padding: 0.8rem; border: 1px solid #ccc; border-radius: 4px; font-family: inherit; font-size: 1rem;" placeholder="Ask about custom itineraries, group rates, or seasonal expeditions..."></textarea>
-                    <span class="error-msg" id="errInqMessage">Please enter your inquiry message (at least 10 characters).</span>
-                </div>
-
-                <p role="alert" id="inqError" hidden></p>
-                <noscript>Enable JavaScript to send an inquiry.</noscript>
-                <button type="submit" class="btn btn-submit" disabled>Send Client Inquiry</button>
-            </form>
-            <div id="inquiryReceiptContainer" role="status" style="display: none; margin-top: 2rem; padding: 1.5rem; background-color: #eef6fc; border: 2px dashed #3498db; border-radius: 8px;">
-                <div style="background-color: #d1ecf1; color: #0c5460; padding: 0.8rem; border-radius: 5px; margin-bottom: 1rem; border: 1px solid #bee5eb; font-weight: bold; text-align: center;">
-                    Inquiry #<span id="irId"></span> saved for Director review.
-                </div>
-                <h3 style="color: #2980b9; margin-bottom: 1rem;">Client Inquiry Summary</h3>
-                <p><strong>Client Name:</strong> <span id="irName"></span></p>
-                <p><strong>Email:</strong> <span id="irEmail"></span></p>
-                <p><strong>Contact Number:</strong> <span id="irPhone"></span></p>
-                <p><strong>Region of Interest:</strong> <span id="irNation"></span></p>
-                <p><strong>Message:</strong> <span id="irMessage"></span></p>
-                <p><strong>Status:</strong> <span style="color: #e67e22; font-weight: bold;">Pending Admin Review</span></p>
-            </div>
-        </section>
+            <p hidden="" id="inqError" role="alert"></p>
+            <noscript>Enable JavaScript to send an inquiry.</noscript>
+            <button class="btn btn-submit" disabled="" type="submit">Send Client Inquiry</button>
+          </form>
+          <div id="inquiryReceiptContainer" role="status" style="display: none">
+            <div>Inquiry #<span id="irId"></span> saved for Director review.</div>
+            <h3>Client Inquiry Summary</h3>
+            <p><strong>Client Name:</strong> <span id="irName"></span></p>
+            <p><strong>Email:</strong> <span id="irEmail"></span></p>
+            <p><strong>Contact Number:</strong> <span id="irPhone"></span></p>
+            <p><strong>Region of Interest:</strong> <span id="irNation"></span></p>
+            <p><strong>Message:</strong> <span id="irMessage"></span></p>
+            <p><strong>Status:</strong> <span>Pending Admin Review</span></p>
+          </div>
+        </div>
+        <aside class="album">
+          <span class="kicker">✦　The traveler’s bucket list</span>
+          <h2>Memories waiting to be made</h2>
+          <div>
+            <figure>
+              <img alt="Follow the lanterns" loading="lazy" src="art/Liyue0.webp" />
+              <figcaption>Follow the lanterns</figcaption>
+            </figure>
+            <figure>
+              <img alt="Walk beneath the sakura" loading="lazy" src="art/Inazuma3.webp" />
+              <figcaption>Walk beneath the sakura</figcaption>
+            </figure>
+            <figure>
+              <img alt="Explore the hidden harbor" loading="lazy" src="art/Fontaine1.webp" />
+              <figcaption>Explore the hidden harbor</figcaption>
+            </figure>
+            <figure>
+              <img alt="Wander the rainforest" loading="lazy" src="art/Sumeru0.webp" />
+              <figcaption>Wander the rainforest</figcaption>
+            </figure>
+          </div>
+        </aside>
+      </section>
+      <section class="faq-section">
+        <h2>Frequently asked questions</h2>
+        <div class="faq-item">
+          <h3>How do I book a tour with Teyvat Travel Services?</h3>
+          <p>
+            Choose a package, select an available departure and sign in to enter your passenger details and
+            payment plan.
+          </p>
+        </div>
+        <div class="faq-item">
+          <h3>Are there discounts available for group tours?</h3>
+          <p>Yes! We offer an automatic 10% group discount for bookings with 5 or more travelers (Pax).</p>
+        </div>
+        <div class="faq-item">
+          <h3>Is transportation included in the tour packages?</h3>
+          <p>
+            All packages include localized travel accommodations such as Aquabus rides, carriage transports,
+            or guided walking routes depending on the nation.
+          </p>
+        </div>
+      </section>
+      <section class="profile">
+        <h2>Our story</h2>
+        <p>
+          Founded by a former seasoned traveler, Teyvat Travel Services was born out of a passion for seamless
+          exploration, cultural appreciation, and unforgettable journeys across all seven regions.
+        </p>
+      </section>
     </main>
-
     <footer>
-        <p>&copy; 2026 Teyvat Travel Services. All Rights Reserved.</p>
+      <a class="brand" href="index.html"
+        ><img alt="" src="art/mark.webp" /><span>TEYVAT<small>Travel Services</small></span></a
+      >
+      <nav>
+        <a href="index.html#destinations">Destinations</a><a href="catalog.php">Packages</a
+        ><a href="my-bookings.php">My bookings</a><a href="index.html#portalSection">Inquiries</a
+        ><a href="admin/login.php">Director access</a>
+      </nav>
     </footer>
-
-   
     <script src="js/script.js?v=inquiries1"></script>
-</body>
+  </body>
 </html>

@@ -46,7 +46,7 @@ $active = 'passengers';
 require __DIR__ . '/../includes/header.php';
 ?>
 <section class="panel">
-    <h1>Passenger Records</h1>
+    <h1>Manage passengers</h1>
     <form method="get" class="filter-bar">
         <label class="wide">Search <input type="search" name="q" maxlength="80" value="<?= e($search) ?>" placeholder="Name, passport/ID or invoice no."></label>
         <label>Nation

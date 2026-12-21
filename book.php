@@ -112,7 +112,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                                        $p['id_number'], $p['special_requests'], $i === 0 ? 1 : 0]);
                 }
                 $pdo->commit();
-                flash('success', "Booking received! Your invoice reference is $invoice.");
+                $_SESSION['just_booked'] = (int)$bookingId;
                 redirect('booking.php?id=' . $bookingId);
             }
         } catch (Throwable $ex) {
@@ -205,6 +205,7 @@ $paxCount = max(1, min(MAX_PAX, (int)$form['pax']));
         </div>
 
         <aside class="booking-summary panel-inner" aria-live="polite">
+            <?php if ($dep['image_file']): ?><img class="detail-img" src="<?= e(url($dep['image_file'])) ?>" alt="<?= e($dep['nation']) ?>"><?php endif; ?>
             <h2>Invoice preview</h2>
             <table class="invoice-table" id="previewTable"><tbody></tbody></table>
             <p class="summary-line">Total: <strong id="pvTotal">—</strong></p>

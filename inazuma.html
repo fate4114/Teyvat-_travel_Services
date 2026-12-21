@@ -1,101 +1,127 @@
-<!DOCTYPE html>
+<!doctype html>
+
 <html lang="en">
-
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
     <title>Inazuma Tour - Teyvat Travel Services</title>
-    <link rel="stylesheet" href="css/style.css">
-</head>
-
-<body>
-
-    <header>
+    <link href="css/style.css" rel="stylesheet" />
+  </head>
+  <body>
+    <header class="mast">
+      <a class="brand" href="index.html"
+        ><img alt="" src="art/mark.webp" /><span>TEYVAT<small>Travel Services</small></span></a
+      >
+      <details>
+        <summary aria-label="Navigation menu">☰</summary>
         <nav>
-            <div class="logo">Teyvat Travel Services</div>
-            <ul>
-                <li><a href="index.html">Home</a></li>
-                <li><a href="mondstadt.html">Mondstadt</a></li>
-                <li><a href="liyue.html">Liyue</a></li>
-                <li><a href="inazuma.html">Inazuma</a></li>
-                <li><a href="sumeru.html">Sumeru</a></li>
-                <li><a href="fontaine.html">Fontaine</a></li>
-                <li><a href="natlan.html">Natlan</a></li>
-                <li><a href="snezhnaya.html">Snezhnaya</a></li>
-                <li><a href="catalog.php">Book Online</a></li>
-                <li><a href="login.php">Sign In</a></li>
-            </ul>
+          <a href="index.html">Home</a><a href="catalog.php">Browse packages</a
+          ><a href="index.html#portalSection">Send an inquiry</a><a href="login.php">Traveler sign in</a
+          ><a href="register.php">Create account</a><a href="admin/login.php">Director sign in</a>
         </nav>
+      </details>
     </header>
-
     <main>
-       
-        <section class="hero">
-            <img src="Inazuma.png" alt="Inazuma City" class="nation-banner">
-            <div class="hero-content">
-                <h1>Inazuma: The Realm of Eternal Thunder</h1>
-                <p>Discover a culturally rich archipelago featuring striking purple foliage, traditional shrines, and serene coastal views.</p>
-            </div>
-        </section>
-
-       
-        <div class="image-gallery">
-            <figure class="gallery-item">
-                <img src="Inazuma4.png" alt="Sangonomiya Shrine, Inazuma" class="nation-banner">
-                <figcaption class="feature-card feature-card--top-left">
-                    <h3>Sangonomiya Shrine</h3>
-                    <p>Discover the peaceful beauty of Sangonomiya Shrine, a stunning sacred destination on Watatsumi Island in Inazuma. Surrounded by beautiful waterfalls, crystal-clear waters, and lush landscapes, this shrine offers a magical atmosphere and a glimpse into the rich culture and traditions of the island.</p>
-                </figcaption>
-            </figure>
-            <figure class="gallery-item">
-                <img src="Inazuma3.png" alt="Serai Island, Inazuma" class="nation-banner">
-                <figcaption class="feature-card feature-card--bottom-right">
-                    <h3>Serai Island</h3>
-                    <p>Explore the mysterious beauty of Seirai Island, a unique destination in Inazuma known for its stormy skies, purple landscapes, and powerful lightning strikes. Surrounded by breathtaking coastlines and ancient ruins, this island offers an exciting adventure for travelers seeking mystery and exploration.</p>
-                </figcaption>
-            </figure>
-            <figure class="gallery-item">
-                <img src="Inazuma2.png" alt="Grand Narukami Shrine, Inazuma" class="nation-banner">
-                <figcaption class="feature-card feature-card--top-left">
-                    <h3>Grand Narukami Shrine</h3>
-                    <p>Discover the majestic beauty of Grand Narukami Shrine, a sacred destination located on Mount Yougou in Inazuma. Surrounded by beautiful cherry blossom trees and breathtaking mountain views, this shrine is known for its peaceful atmosphere and the magnificent Sacred Sakura. A perfect place to experience the spiritual beauty and traditions of Inazuma.</p>
-                </figcaption>
-            </figure>
-            <figure class="gallery-item">
-                <img src="Inazuma1.png" alt="Amakane Island, Inazuma" class="nation-banner">
-                <figcaption class="feature-card feature-card--bottom-right">
-                    <h3>Amakane Island</h3>
-                    <p>Discover the peaceful charm of Amakane Island, a beautiful destination in Inazuma known for its scenic landscapes, traditional surroundings, and lovely cherry blossom trees. With its relaxing atmosphere and natural beauty, it is a perfect place for travelers to enjoy a quiet escape and appreciate the wonders of Inazuma.</p>
-                </figcaption>
-            </figure>
+      <section class="hero">
+        <img alt="Inazuma City" class="nation-banner" src="art/Inazuma0.webp" />
+        <div class="hero-content">
+          <h1>Inazuma: The Realm of Eternal Thunder</h1>
+          <p>
+            Discover a culturally rich archipelago featuring striking purple foliage, traditional shrines, and
+            serene coastal views.
+          </p>
         </div>
-
-       
-        <section class="package-details">
-            <h2>Tour Package Details</h2>
-            <ul>
-                <li><strong>Duration:</strong> 5 Days / 4 Nights</li>
-                <li><strong>Highlights:</strong> Amakana Island, Grand Narukami Shrine, Serai Island, and Sangonomiya Shrine</li>
-                <li><strong>Inclusions:</strong> Dango Milk Tasting, Sakoku Border Pass, Private Tea Ceremony</li>
-                <li><strong>Price:</strong> 18,000 PHP / Person</li>
-            </ul>
-        </section>
-
-       
-        <section class="booking-cta" style="text-align: center; margin: 2rem; padding: 2rem; background-color: #fff; border-radius: 8px; box-shadow: 0 2px 5px rgba(0,0,0,0.1);">
-            <h2>Ready to Experience Inazuma?</h2>
-            <p style="margin-top: 0.5rem; color: #555;">Pick a departure date and reserve online with your Teyvat Travel account.</p>
-            <div style="margin-top: 1.5rem; display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap;">
-                <a href="package.php?id=3" class="btn" style="padding: 0.8rem 1.5rem; font-size: 1.05rem;">Book This Package Now</a>
-                <a href="index.html" class="btn" style="padding: 0.8rem 1.5rem; font-size: 1.05rem;">Back to Home</a>
-            </div>
-        </section>
-
-
+      </section>
+      <div class="image-gallery">
+        <figure class="gallery-item">
+          <img
+            alt="Sangonomiya Shrine, Inazuma"
+            class="nation-banner"
+            loading="lazy"
+            src="art/Inazuma1.webp"
+          />
+          <figcaption class="feature-card feature-card--top-left">
+            <h3>Sangonomiya Shrine</h3>
+            <p>
+              Discover the peaceful beauty of Sangonomiya Shrine, a stunning sacred destination on Watatsumi
+              Island in Inazuma. Surrounded by beautiful waterfalls, crystal-clear waters, and lush
+              landscapes, this shrine offers a magical atmosphere and a glimpse into the rich culture and
+              traditions of the island.
+            </p>
+          </figcaption>
+        </figure>
+        <figure class="gallery-item">
+          <img alt="Seirai Island, Inazuma" class="nation-banner" loading="lazy" src="art/Inazuma2.webp" />
+          <figcaption class="feature-card feature-card--bottom-right">
+            <h3>Seirai Island</h3>
+            <p>
+              Explore the mysterious beauty of Seirai Island, a unique destination in Inazuma known for its
+              stormy skies, purple landscapes, and powerful lightning strikes. Surrounded by breathtaking
+              coastlines and ancient ruins, this island offers an exciting adventure for travelers seeking
+              mystery and exploration.
+            </p>
+          </figcaption>
+        </figure>
+        <figure class="gallery-item">
+          <img
+            alt="Grand Narukami Shrine, Inazuma"
+            class="nation-banner"
+            loading="lazy"
+            src="art/Inazuma3.webp"
+          />
+          <figcaption class="feature-card feature-card--top-left">
+            <h3>Grand Narukami Shrine</h3>
+            <p>
+              Discover the majestic beauty of Grand Narukami Shrine, a sacred destination located on Mount
+              Yougou in Inazuma. Surrounded by beautiful cherry blossom trees and breathtaking mountain views,
+              this shrine is known for its peaceful atmosphere and the magnificent Sacred Sakura. A perfect
+              place to experience the spiritual beauty and traditions of Inazuma.
+            </p>
+          </figcaption>
+        </figure>
+        <figure class="gallery-item">
+          <img alt="Amakane Island, Inazuma" class="nation-banner" loading="lazy" src="art/Inazuma4.webp" />
+          <figcaption class="feature-card feature-card--bottom-right">
+            <h3>Amakane Island</h3>
+            <p>
+              Discover the peaceful charm of Amakane Island, a beautiful destination in Inazuma known for its
+              scenic landscapes, traditional surroundings, and lovely cherry blossom trees. With its relaxing
+              atmosphere and natural beauty, it is a perfect place for travelers to enjoy a quiet escape and
+              appreciate the wonders of Inazuma.
+            </p>
+          </figcaption>
+        </figure>
+      </div>
+      <section class="package-details" id="details">
+        <h2>Tour Package Details</h2>
+        <ul>
+          <li><strong>Duration:</strong> 5 Days / 4 Nights</li>
+          <li>
+            <strong>Highlights:</strong> Amakana Island, Grand Narukami Shrine, Seirai Island, and Sangonomiya
+            Shrine
+          </li>
+          <li><strong>Inclusions:</strong> Dango Milk Tasting, Sakoku Border Pass, Private Tea Ceremony</li>
+          <li><strong>Price:</strong> 18,000 PHP / Person</li>
+        </ul>
+      </section>
+      <section class="booking-cta">
+        <h2>Ready to Experience Inazuma?</h2>
+        <p>Pick a departure date and reserve online with your Teyvat Travel account.</p>
+        <div>
+          <a class="btn" href="package.php?id=3">Book This Package Now</a>
+          <a class="btn" href="index.html">Back to Home</a>
+        </div>
+      </section>
     </main>
-
     <footer>
-        
+      <a class="brand" href="index.html"
+        ><img alt="" src="art/mark.webp" /><span>TEYVAT<small>Travel Services</small></span></a
+      >
+      <nav>
+        <a href="index.html#destinations">Destinations</a><a href="catalog.php">Packages</a
+        ><a href="my-bookings.php">My bookings</a><a href="index.html#portalSection">Inquiries</a
+        ><a href="admin/login.php">Director access</a>
+      </nav>
     </footer>
-</body>
+  </body>
 </html>
