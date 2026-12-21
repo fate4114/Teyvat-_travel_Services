@@ -1,93 +1,115 @@
-<!DOCTYPE html>
+<!doctype html>
+
 <html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
     <title>Mondstadt Tour - Teyvat Travel Services</title>
-    <link rel="stylesheet" href="css/style.css">
-</head>
-<body>
-    <header>
+    <link href="css/style.css" rel="stylesheet" />
+  </head>
+  <body>
+    <header class="mast">
+      <a class="brand" href="index.html"
+        ><img alt="" src="art/mark.webp" /><span>TEYVAT<small>Travel Services</small></span></a
+      >
+      <details>
+        <summary aria-label="Navigation menu">☰</summary>
         <nav>
-            <div class="logo">Teyvat Travel Services</div>
-            <ul>
-                <li><a href="index.html">Home</a></li>
-                <li><a href="mondstadt.html">Mondstadt</a></li>
-                <li><a href="liyue.html">Liyue</a></li>
-                <li><a href="inazuma.html">Inazuma</a></li>
-                <li><a href="sumeru.html">Sumeru</a></li>
-                <li><a href="fontaine.html">Fontaine</a></li>
-                <li><a href="natlan.html">Natlan</a></li>
-                <li><a href="snezhnaya.html">Snezhnaya</a></li>
-                <li><a href="catalog.php">Book Online</a></li>
-                <li><a href="login.php">Sign In</a></li>
-            </ul>
+          <a href="index.html">Home</a><a href="catalog.php">Browse packages</a
+          ><a href="index.html#portalSection">Send an inquiry</a><a href="login.php">Traveler sign in</a
+          ><a href="register.php">Create account</a><a href="admin/login.php">Director sign in</a>
         </nav>
+      </details>
     </header>
-
     <main>
-       
-        <section class="hero">
-            <img src="Mondstadt.png" alt="Mondstadt City" class="nation-banner">
-            <div class="hero-content">
-                <h1>Mondstadt: City of Freedom</h1>
-                <p>Experience the romantic charm of windmills, rolling green hills, and historic stone architecture. Perfect for travelers looking for a relaxing nature getaway.</p>
-            </div>
-        </section>
-       
-        <div class="image-gallery">
-            <figure class="gallery-item">
-                <img src="Mondstadt3.png" alt="Stormterror's Layer, Mondstadt" class="nation-banner">
-                <figcaption class="feature-card feature-card--top-left">
-                    <h3>Stormterror’s Layer</h3>
-                    <p>Explore the ancient ruins of Stormterror's Lair, a historic landmark in Mondstadt known for its towering structures, breathtaking scenery, and mysterious past. Discover the home of the legendary dragon Dvalin while enjoying the beauty of its windy surroundings.</p>
-                </figcaption>
-            </figure>
-            <figure class="gallery-item">
-                <img src="Mondstadt4.png" alt="Dragonspine, Mondstadt" class="nation-banner">
-                <figcaption class="feature-card feature-card--bottom-right">
-                    <h3>Dragonspine</h3>
-                    <p>Experience the magical beauty of Dragonspine, a snowy mountain filled with ancient ruins, icy landscapes, hidden treasures, and breathtaking views. A perfect destination for adventurers seeking mystery and exploration.</p>
-                </figcaption>
-            </figure>
-            <figure class="gallery-item">
-                <img src="Mondstadt1.png" alt="Windrise, Mondstadt" class="nation-banner">
-                <figcaption class="feature-card feature-card--top-left">
-                    <h3>Windrise</h3>
-                    <p>Discover the peaceful beauty of Windrise, a scenic destination known for its giant ancient tree, lush green fields, and refreshing breeze. A perfect place to relax and appreciate the natural beauty of Mondstadt.</p>
-                </figcaption>
-            </figure>
-            <figure class="gallery-item">
-                <img src="Mondstadt2.png" alt="Musk Reef, Mondstadt" class="nation-banner">
-                <figcaption class="feature-card feature-card--bottom-right">
-                    <h3>Musk Reef</h3>
-                    <p>A mysterious island surrounded by beautiful ocean views and rocky landscapes. Home to the entrance of the Spiral Abyss, it is a must-visit destination for adventurers seeking exciting challenges.</p>
-                </figcaption>
-            </figure>
+      <section class="hero">
+        <img alt="Mondstadt City" class="nation-banner" src="art/Mondstadt0.webp" />
+        <div class="hero-content">
+          <h1>Mondstadt: City of Freedom</h1>
+          <p>
+            Experience the romantic charm of windmills, rolling green hills, and historic stone architecture.
+            Perfect for travelers looking for a relaxing nature getaway.
+          </p>
         </div>
-       
-        <section class="package-details">
-            <h2>Tour Package Details</h2>
-            <ul>
-                <li><strong>Duration:</strong> 3 Days / 2 Nights</li>
-                <li><strong>Highlights:</strong> Musk Reef, Windrise, Dragonspine, and Stormterror's Layer</li>
-                <li><strong>Inclusions:</strong> Free Wind Glider Rental, Dandelion Wine Sampler, Local Guide</li>
-                <li><strong>Price:</strong> 12,500 PHP / Person</li>
-            </ul>
-        </section>
-      
-        <section class="booking-cta" style="text-align: center; margin: 2rem; padding: 2rem; background-color: #fff; border-radius: 8px; box-shadow: 0 2px 5px rgba(0,0,0,0.1);">
-            <h2>Ready to Experience Mondstadt?</h2>
-            <p style="margin-top: 0.5rem; color: #555;">Pick a departure date and reserve online with your Teyvat Travel account.</p>
-            <div style="margin-top: 1.5rem; display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap;">
-                <a href="package.php?id=1" class="btn" style="padding: 0.8rem 1.5rem; font-size: 1.05rem;">Book This Package Now</a>
-                <a href="index.html" class="btn"  style="padding: 0.8rem 1.5rem; font-size: 1.05rem;">Back to Home</a>
-            </div>
-        </section>
+      </section>
+      <div class="image-gallery">
+        <figure class="gallery-item">
+          <img
+            alt="Stormterror's Lair, Mondstadt"
+            class="nation-banner"
+            loading="lazy"
+            src="art/Mondstadt1.webp"
+          />
+          <figcaption class="feature-card feature-card--top-left">
+            <h3>Stormterror’s Lair</h3>
+            <p>
+              Explore the ancient ruins of Stormterror's Lair, a historic landmark in Mondstadt known for its
+              towering structures, breathtaking scenery, and mysterious past. Discover the home of the
+              legendary dragon Dvalin while enjoying the beauty of its windy surroundings.
+            </p>
+          </figcaption>
+        </figure>
+        <figure class="gallery-item">
+          <img alt="Dragonspine, Mondstadt" class="nation-banner" loading="lazy" src="art/Mondstadt2.webp" />
+          <figcaption class="feature-card feature-card--bottom-right">
+            <h3>Dragonspine</h3>
+            <p>
+              Experience the magical beauty of Dragonspine, a snowy mountain filled with ancient ruins, icy
+              landscapes, hidden treasures, and breathtaking views. A perfect destination for adventurers
+              seeking mystery and exploration.
+            </p>
+          </figcaption>
+        </figure>
+        <figure class="gallery-item">
+          <img alt="Windrise, Mondstadt" class="nation-banner" loading="lazy" src="art/Mondstadt3.webp" />
+          <figcaption class="feature-card feature-card--top-left">
+            <h3>Windrise</h3>
+            <p>
+              Discover the peaceful beauty of Windrise, a scenic destination known for its giant ancient tree,
+              lush green fields, and refreshing breeze. A perfect place to relax and appreciate the natural
+              beauty of Mondstadt.
+            </p>
+          </figcaption>
+        </figure>
+        <figure class="gallery-item">
+          <img alt="Musk Reef, Mondstadt" class="nation-banner" loading="lazy" src="art/Mondstadt4.webp" />
+          <figcaption class="feature-card feature-card--bottom-right">
+            <h3>Musk Reef</h3>
+            <p>
+              A mysterious island surrounded by beautiful ocean views and rocky landscapes. Home to the
+              entrance of the Spiral Abyss, it is a must-visit destination for adventurers seeking exciting
+              challenges.
+            </p>
+          </figcaption>
+        </figure>
+      </div>
+      <section class="package-details" id="details">
+        <h2>Tour Package Details</h2>
+        <ul>
+          <li><strong>Duration:</strong> 3 Days / 2 Nights</li>
+          <li><strong>Highlights:</strong> Musk Reef, Windrise, Dragonspine, and Stormterror's Lair</li>
+          <li><strong>Inclusions:</strong> Free Wind Glider Rental, Dandelion Wine Sampler, Local Guide</li>
+          <li><strong>Price:</strong> 12,500 PHP / Person</li>
+        </ul>
+      </section>
+      <section class="booking-cta">
+        <h2>Ready to Experience Mondstadt?</h2>
+        <p>Pick a departure date and reserve online with your Teyvat Travel account.</p>
+        <div>
+          <a class="btn" href="package.php?id=1">Book This Package Now</a>
+          <a class="btn" href="index.html">Back to Home</a>
+        </div>
+      </section>
     </main>
-
     <footer>
-    
+      <a class="brand" href="index.html"
+        ><img alt="" src="art/mark.webp" /><span>TEYVAT<small>Travel Services</small></span></a
+      >
+      <nav>
+        <a href="index.html#destinations">Destinations</a><a href="catalog.php">Packages</a
+        ><a href="my-bookings.php">My bookings</a><a href="index.html#portalSection">Inquiries</a
+        ><a href="admin/login.php">Director access</a>
+      </nav>
     </footer>
-</body>
+  </body>
 </html>
