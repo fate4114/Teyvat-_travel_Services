@@ -13,7 +13,7 @@ header('X-Content-Type-Options: nosniff');
 header('X-Frame-Options: DENY');
 header('Referrer-Policy: same-origin');
 header("Content-Security-Policy: default-src 'self'; img-src 'self' data:; "
-     . "style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; "
+     . "style-src 'self' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; "
      . "script-src 'self'; form-action 'self'; frame-ancestors 'none'; base-uri 'self'");
 
 if (session_status() !== PHP_SESSION_ACTIVE) {

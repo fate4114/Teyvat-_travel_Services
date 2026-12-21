@@ -32,7 +32,18 @@ $title = 'Invoice ' . $b['invoice_no'];
 $active = 'bookings';
 require __DIR__ . '/includes/header.php';
 ?>
-<section class="panel">
+<?php if (($_SESSION['just_booked'] ?? null) === (int)$id && $b['booking_status'] === 'pending'):
+    unset($_SESSION['just_booked']); ?>
+    <section class="panel confirmation">
+        <span class="badge badge-confirmed">✓ Booking received</span>
+        <h1>Your seats are on hold, <?= e($user['name']) ?>.</h1>
+        <p><?= e($b['title']) ?> · <?= e(fmt_date($b['departure_date'])) ?> · <?= (int)$b['pax'] ?> traveler(s)</p>
+        <h2><?= e($b['invoice_no']) ?></h2>
+        <p>Pay <?= peso(first_payment_remaining($b)) ?> by <?= e(fmt_date($b['payment_deadline'], 'd M Y, g:i A')) ?> (Manila time).</p>
+        <a class="btn btn-ghost" href="#invoice">View invoice</a><a class="btn" href="my-bookings.php">Go to My bookings →</a>
+    </section>
+<?php endif; ?>
+<section class="panel" id="invoice">
     <p><a href="<?= e(url('my-bookings.php')) ?>">← My Bookings</a></p>
     <?php render_invoice($b, $items); ?>
     <?php if ($b['customer_notes']): ?><p><strong>Your notes:</strong> <?= e($b['customer_notes']) ?></p><?php endif; ?>
@@ -48,7 +59,7 @@ require __DIR__ . '/includes/header.php';
     <?php endif; ?>
 </section>
 
-<section class="panel">
+<section class="panel" id="passengers">
     <div class="panel-head">
         <h2>Passenger records (<?= count($passengers) ?>/<?= (int)$b['pax'] ?>)</h2>
         <?php if (can_customer_edit_passengers($b)): ?>

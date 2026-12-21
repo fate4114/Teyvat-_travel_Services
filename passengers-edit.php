@@ -60,10 +60,10 @@ while (count($rows) < (int)$b['pax']) {
 }
 
 $title = 'Edit passengers';
-$active = 'bookings';
+$active = 'records';
 require __DIR__ . '/includes/header.php';
 ?>
-<section class="panel">
+<section class="panel editor">
     <p><a href="<?= e(url('booking.php?id=' . (int)$id)) ?>">← Back to invoice <?= e($b['invoice_no']) ?></a></p>
     <h1>Edit passengers · <?= e($b['invoice_no']) ?></h1>
     <p class="muted"><?= e($b['title']) ?> · departs <?= e(fmt_date($b['departure_date'], 'D, d M Y')) ?> · <?= (int)$b['pax'] ?> pax</p>

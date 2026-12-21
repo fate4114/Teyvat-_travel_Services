@@ -18,26 +18,30 @@ if ($status !== '') {
 }
 $bookings = q($sql, $params)->fetchAll();
 
-$title = 'My Bookings';
-$active = 'bookings';
+$records = get_str('view', 10) === 'records';
+$title = $records ? 'Passenger records' : 'My bookings';
+$active = $records ? 'records' : 'bookings';
 require __DIR__ . '/includes/header.php';
 ?>
 <section class="panel">
     <div class="panel-head">
-        <h1>My Bookings</h1>
+        <h1><?= e($title) ?></h1>
         <a class="btn" href="<?= e(url('catalog.php')) ?>">Book a new trip</a>
     </div>
-    <form method="get" class="filter-bar compact">
-        <label>Status
-            <select name="status" class="auto-submit">
-                <option value="">All</option>
-                <?php foreach (BOOKING_STATUSES as $s): ?>
-                    <option value="<?= e($s) ?>" <?= $s === $status ? 'selected' : '' ?>><?= e(ucfirst($s)) ?></option>
-                <?php endforeach; ?>
-            </select>
-        </label>
-        <noscript><button class="btn btn-small">Filter</button></noscript>
-    </form>
+    <?php if ($records): ?>
+    <p class="muted">Select a reservation to review traveler details and check when edits are available.</p>
+    <div class="table-wrap"><table><thead><tr><th>Invoice</th><th>Package</th><th>Departure</th><th>Passengers</th><th>Action</th></tr></thead><tbody>
+    <?php foreach ($bookings as $b): ?>
+    <tr><td><?= e($b['invoice_no']) ?></td><td><?= e($b['title']) ?></td><td><?= e(fmt_date($b['departure_date'])) ?></td><td><?= (int)$b['passenger_count'] ?> of <?= (int)$b['pax'] ?></td>
+    <td><a class="btn btn-small" href="booking.php?id=<?= (int)$b['booking_id'] ?>#passengers">View passengers</a></td></tr>
+    <?php endforeach; ?></tbody></table></div>
+    <?php if (!$bookings): ?><p>No reservations yet.</p><?php endif; ?>
+    <?php else: ?>
+    <nav class="filter-bar compact" aria-label="Filter bookings">
+        <?php foreach (array_merge([''], BOOKING_STATUSES) as $option): ?>
+            <a class="btn <?= $status === $option ? '' : 'btn-ghost' ?>" href="?status=<?= e($option) ?>"><?= $option ? e(ucfirst($option)) : 'All bookings' ?></a>
+        <?php endforeach; ?>
+    </nav>
 
     <?php if (!$bookings): ?>
         <p>You have no bookings yet. <a href="<?= e(url('catalog.php')) ?>">Browse packages</a> to plan your first trip.</p>
@@ -69,5 +73,6 @@ require __DIR__ . '/includes/header.php';
         </article>
     <?php endforeach; ?>
     </div>
+<?php endif; ?>
 </section>
 <?php require __DIR__ . '/includes/footer.php'; ?>

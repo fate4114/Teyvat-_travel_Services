@@ -27,7 +27,7 @@ $title = 'Edit passenger';
 $active = 'passengers';
 require __DIR__ . '/../includes/header.php';
 ?>
-<section class="panel">
+<section class="panel editor">
     <p><a href="booking.php?id=<?= (int)$p['booking_id'] ?>#passengers">← Booking <?= e($p['invoice_no']) ?></a></p>
     <h1>Edit passenger</h1>
     <?php if ($errors): ?>
